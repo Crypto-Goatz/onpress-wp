@@ -1,0 +1,79 @@
+/* OnPress Admin Styles */
+.onpress-wrap { max-width: 800px; }
+.onpress-wrap.wide { max-width: 900px; }
+
+.onpress-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px; padding: 20px;
+  background: #0A0E17; border-radius: 12px; color: #fff;
+}
+.onpress-header h1 { color: #fff; margin: 0; font-size: 20px; }
+.onpress-header p { color: #888; margin: 4px 0 0; }
+
+.onpress-logo {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #7ed957, #5cb83a);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 16px; color: #0A0E17; flex-shrink: 0;
+}
+
+.onpress-card {
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 12px; padding: 24px; margin-bottom: 16px;
+}
+.onpress-card h2 { font-size: 16px; margin: 0 0 8px; }
+.onpress-card .desc { color: #888; font-size: 13px; margin-bottom: 16px; }
+
+.onpress-input-row { display: flex; gap: 12px; align-items: flex-end; }
+.onpress-input {
+  flex: 1; padding: 10px 14px !important;
+  font-size: 14px !important; border-radius: 8px !important;
+}
+.onpress-btn {
+  padding: 10px 24px !important; border-radius: 8px !important;
+  font-weight: 600 !important; height: auto !important;
+}
+
+.onpress-divider {
+  text-align: center; color: #ccc; margin: 20px 0; position: relative;
+}
+.onpress-divider::before, .onpress-divider::after {
+  content: ''; position: absolute; top: 50%;
+  width: calc(50% - 20px); height: 1px; background: #ddd;
+}
+.onpress-divider::before { left: 0; }
+.onpress-divider::after { right: 0; }
+.onpress-divider span {
+  background: #fff; padding: 0 12px; position: relative; font-size: 12px;
+}
+
+.onpress-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 20px;
+}
+.onpress-stats .stat {
+  text-align: center; padding: 16px; background: #f7f7f7; border-radius: 8px;
+}
+.onpress-stats .stat span {
+  display: block; font-size: 28px; font-weight: 900; color: #7ed957;
+}
+.onpress-stats .stat label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: #888; margin-top: 4px; display: block;
+}
+
+.onpress-preview-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.onpress-actions { display: flex; gap: 16px; justify-content: center; }
+
+.onpress-success { text-align: center; border-color: #7ed957; }
+.onpress-success h2 { color: #7ed957; }
+
+.onpress-progress-bar {
+  height: 6px; background: #eee; border-radius: 3px;
+  overflow: hidden; margin: 16px 0 8px;
+}
+.onpress-progress-fill {
+  height: 100%; background: linear-gradient(90deg, #7ed957, #5cb83a);
+  border-radius: 3px; transition: width 0.5s; width: 0%;
+}
+.onpress-progress-label { text-align: center; color: #888; font-size: 12px; }

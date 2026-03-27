@@ -76,14 +76,19 @@ class OnPress_Theme_Generator {
         }
 
         // Create ZIP
+        $zip_created = false;
         if (class_exists('ZipArchive')) {
             $zip = new ZipArchive();
             if ($zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE) === true) {
                 foreach ($files as $filename => $content) {
                     $zip->addFromString($this->slug . '/' . $filename, $content);
                 }
-                $zip->close();
+                $zip_created = $zip->close();
             }
+        }
+
+        if (!$zip_created) {
+            return new \WP_Error('zip_failed', 'Failed to create ZIP file. Check that ZipArchive is available on your server.');
         }
 
         return [
@@ -211,7 +216,7 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--{self::slugify($colors[0]['name'] ?? 'primary')}); text-decoration: none; }
+a { color: var(--{(!empty($colors) ? self::slugify($colors[0]['name']) : 'primary')}); text-decoration: none; }
 a:hover { opacity: 0.85; }
 
 {$typo_rules}
@@ -225,10 +230,10 @@ a:hover { opacity: 0.85; }
 .wp-block-button__link, .btn, button[type="submit"] {
   display: inline-block;
   padding: 12px 28px;
-  background: var(--{self::slugify($colors[0]['name'] ?? 'primary')});
+  background: var(--{(!empty($colors) ? self::slugify($colors[0]['name']) : 'primary')});
   color: #fff;
   border: none;
-  border-radius: var(--radius-{$radii[0]['value'] ?? 8});
+  border-radius: var(--radius-{(!empty($radii) ? $radii[0]['value'] : '8')});
   font-family: var(--font-primary);
   font-weight: 600;
   cursor: pointer;
@@ -328,7 +333,8 @@ PHP;
     }
 
     private function generate_header() {
-        $primary = self::slugify($this->design_system['colors'][0]['name'] ?? 'primary');
+        $colors = $this->design_system['colors'] ?? [];
+        $primary = !empty($colors) ? self::slugify($colors[0]['name']) : 'primary';
         return <<<'PHP'
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>

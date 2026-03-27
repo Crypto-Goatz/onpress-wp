@@ -119,7 +119,7 @@ class {$class_name} {
             'callback' => function() {
                 return ['colors' => get_option('{$prefix}_design_tokens', []), 'version' => {$prefix}_VERSION];
             },
-            'permission_callback' => '__return_true',
+            'permission_callback' => function() { return current_user_can('manage_options'); },
         ]);
     }
 }
@@ -207,14 +207,19 @@ HTML;
             file_put_contents($file_path, $content);
         }
 
+        $zip_created = false;
         if (class_exists('ZipArchive')) {
             $zip = new ZipArchive();
             if ($zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE) === true) {
                 foreach ($files as $filename => $content) {
                     $zip->addFromString($this->slug . '/' . $filename, $content);
                 }
-                $zip->close();
+                $zip_created = $zip->close();
             }
+        }
+
+        if (!$zip_created) {
+            return new \WP_Error('zip_failed', 'Failed to create ZIP file. Check that ZipArchive is available.');
         }
 
         return [

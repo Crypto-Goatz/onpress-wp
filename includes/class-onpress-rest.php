@@ -128,6 +128,10 @@ class OnPress_REST {
         $generator = new OnPress_Theme_Generator($design_system, $slug, $name, $options);
         $result = $generator->generate_zip();
 
+        if (is_wp_error($result)) {
+            return $result;
+        }
+
         // Save to library
         $this->save_to_library('theme', $result);
 
@@ -136,7 +140,7 @@ class OnPress_REST {
             'type'         => 'theme',
             'name'         => $result['name'],
             'slug'         => $result['slug'],
-            'download_url' => $result['zip_url'],
+            'download_url' => esc_url($result['zip_url']),
             'files'        => $result['files'],
             'file_count'   => count($result['files']),
         ]);
@@ -158,6 +162,10 @@ class OnPress_REST {
         $generator = new OnPress_Plugin_Generator($design_system, $slug, $name, $options);
         $result = $generator->generate_zip();
 
+        if (is_wp_error($result)) {
+            return $result;
+        }
+
         $this->save_to_library('plugin', $result);
 
         return rest_ensure_response([
@@ -165,7 +173,7 @@ class OnPress_REST {
             'type'         => 'plugin',
             'name'         => $result['name'],
             'slug'         => $result['slug'],
-            'download_url' => $result['zip_url'],
+            'download_url' => esc_url($result['zip_url']),
             'files'        => $result['files'],
             'file_count'   => count($result['files']),
         ]);

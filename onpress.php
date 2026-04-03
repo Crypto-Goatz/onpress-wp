@@ -3,7 +3,7 @@
  * Plugin Name: OnPress — Figma to WordPress
  * Plugin URI: https://0nmcp.com/onpress
  * Description: Convert Figma designs into WordPress themes and plugins. Paste a Figma URL, extract design tokens, and generate production-ready WordPress code — directly from your dashboard. Connect to 0nmcp.com for cloud-powered extraction or use Local Mode with your own Figma PAT.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: RocketOpp LLC
  * Author URI: https://0nmcp.com
  * License: GPL v2 or later
@@ -31,6 +31,8 @@ require_once ONPRESS_PATH . 'includes/class-onpress-plugin-generator.php';
 require_once ONPRESS_PATH . 'includes/class-onpress-rest.php';
 require_once ONPRESS_PATH . 'includes/class-onpress-chat.php';
 require_once ONPRESS_PATH . 'includes/class-onpress-vault.php';
+require_once ONPRESS_PATH . 'includes/class-onpress-modules.php';
+require_once ONPRESS_PATH . 'includes/class-onpress-patterns.php';
 
 class OnPress {
 
@@ -47,7 +49,9 @@ class OnPress {
         new OnPress_Admin();
         new OnPress_REST();
         new OnPress_Chat();
+        OnPress_Modules::instance();
         OnPress_Vault::init();
+        new OnPress_Patterns();
 
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
     }

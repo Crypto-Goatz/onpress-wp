@@ -1,33 +1,113 @@
-<?php defined('ABSPATH') || exit; ?>
+<?php
+/**
+ * OnPress Settings — Dark themed, with connection status and mode toggle.
+ */
+defined('ABSPATH') || exit;
+
+$is_connected = OnPress_OAuth::is_connected();
+$mode         = get_option('onpress_mode', 'local');
+$has_pat      = !empty(get_option('onpress_figma_token', ''));
+?>
 
 <div class="wrap onpress-wrap">
     <div class="onpress-header">
         <div class="onpress-logo">0n</div>
         <div>
-            <h1>OnPress Settings</h1>
-            <p class="description">Configure your Figma connection and defaults.</p>
+            <h1><?php esc_html_e('OnPress Settings', 'onpress'); ?></h1>
+            <p><?php esc_html_e('Configure your connection, Figma token, and default preferences.', 'onpress'); ?></p>
+        </div>
+        <div class="onpress-header-right">
+            <span id="connection-badge" class="onpress-badge <?php echo $is_connected ? 'onpress-badge--connected' : 'onpress-badge--disconnected'; ?>">
+                <span class="onpress-badge__dot"></span>
+                <?php echo $is_connected ? esc_html__('Connected', 'onpress') : esc_html__('Disconnected', 'onpress'); ?>
+            </span>
         </div>
     </div>
 
+    <!-- Connection Status Card -->
+    <div class="onpress-card <?php echo $is_connected ? 'onpress-card--highlight' : ''; ?>">
+        <div class="onpress-flex-between">
+            <div>
+                <h2><?php esc_html_e('0nMCP Connection', 'onpress'); ?></h2>
+                <p class="desc onpress-mb-0">
+                    <?php if ($is_connected) : ?>
+                        <?php esc_html_e('Connected to 0nmcp.com. Cloud extraction and generation are active.', 'onpress'); ?>
+                    <?php else : ?>
+                        <?php esc_html_e('Not connected. Connect to unlock cloud features, or use Local Mode with a Figma PAT.', 'onpress'); ?>
+                    <?php endif; ?>
+                </p>
+            </div>
+            <?php if ($is_connected) : ?>
+                <button id="btn-disconnect" class="onpress-btn onpress-btn--danger onpress-btn--sm">
+                    <?php esc_html_e('Disconnect', 'onpress'); ?>
+                </button>
+            <?php else : ?>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=onpress-connect')); ?>" class="onpress-btn onpress-btn--primary onpress-btn--sm">
+                    <?php esc_html_e('Connect', 'onpress'); ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <!-- Mode Preference -->
+    <div class="onpress-card">
+        <h2><?php esc_html_e('Mode Preference', 'onpress'); ?></h2>
+        <p class="desc"><?php esc_html_e('Choose how OnPress connects to Figma and generates code.', 'onpress'); ?></p>
+
+        <div class="onpress-tabs" style="max-width:400px;">
+            <button class="onpress-tab <?php echo $mode === 'connected' ? 'onpress-tab--active' : ''; ?>" data-mode-tab="connected" <?php echo !$is_connected ? 'disabled' : ''; ?>>
+                <?php esc_html_e('Cloud', 'onpress'); ?>
+            </button>
+            <button class="onpress-tab <?php echo $mode === 'local' ? 'onpress-tab--active' : ''; ?>" data-mode-tab="local">
+                <?php esc_html_e('Local', 'onpress'); ?>
+            </button>
+        </div>
+
+        <div data-mode-content="connected" <?php echo $mode !== 'connected' ? 'style="display:none"' : ''; ?>>
+            <div class="onpress-mode-section active">
+                <h3><?php esc_html_e('Cloud Mode', 'onpress'); ?></h3>
+                <p class="desc onpress-mb-0"><?php esc_html_e('Figma extraction and generation happen on 0nmcp.com servers. No Figma API token needed on this site. Requires an active 0nMCP connection.', 'onpress'); ?></p>
+            </div>
+        </div>
+
+        <div data-mode-content="local" <?php echo $mode !== 'local' ? 'style="display:none"' : ''; ?>>
+            <div class="onpress-mode-section active">
+                <h3><?php esc_html_e('Local Mode', 'onpress'); ?></h3>
+                <p class="desc onpress-mb-0"><?php esc_html_e('Figma extraction and generation happen directly on your WordPress server. Requires a Figma Personal Access Token configured below.', 'onpress'); ?></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Local Mode Settings -->
     <form method="post" action="options.php">
         <?php settings_fields('onpress_settings'); ?>
 
         <div class="onpress-card">
-            <h2>Figma Connection</h2>
-            <p class="desc">Get your Personal Access Token from <a href="https://www.figma.com/developers/api#access-tokens" target="_blank">Figma Settings → Personal Access Tokens</a>.</p>
+            <h2><?php esc_html_e('Local Mode — Figma Token', 'onpress'); ?></h2>
+            <p class="desc">
+                <?php printf(
+                    esc_html__('Get your Personal Access Token from %s.', 'onpress'),
+                    '<a href="https://www.figma.com/developers/api#access-tokens" target="_blank">' . esc_html__('Figma Settings', 'onpress') . '</a>'
+                ); ?>
+            </p>
 
             <table class="form-table">
                 <tr>
-                    <th><label for="onpress_figma_token">Figma Access Token</label></th>
+                    <th><label for="onpress_figma_token"><?php esc_html_e('Figma Access Token', 'onpress'); ?></label></th>
                     <td>
                         <input type="password" id="onpress_figma_token" name="onpress_figma_token"
                                value="<?php echo esc_attr(get_option('onpress_figma_token', '')); ?>"
                                class="regular-text" placeholder="figd_..." />
-                        <p class="description">Your Figma Personal Access Token. Never shared externally.</p>
+                        <p class="description"><?php esc_html_e('Your Figma Personal Access Token. Stored on this WordPress site only.', 'onpress'); ?></p>
                     </td>
                 </tr>
+            </table>
+
+            <div class="onpress-section-title"><?php esc_html_e('Defaults', 'onpress'); ?></div>
+
+            <table class="form-table">
                 <tr>
-                    <th><label for="onpress_default_author">Default Author</label></th>
+                    <th><label for="onpress_default_author"><?php esc_html_e('Default Author', 'onpress'); ?></label></th>
                     <td>
                         <input type="text" id="onpress_default_author" name="onpress_default_author"
                                value="<?php echo esc_attr(get_option('onpress_default_author', get_bloginfo('name'))); ?>"
@@ -35,44 +115,39 @@
                     </td>
                 </tr>
                 <tr>
-                    <th><label for="onpress_default_license">Default License</label></th>
+                    <th><label for="onpress_default_license"><?php esc_html_e('Default License', 'onpress'); ?></label></th>
                     <td>
                         <select id="onpress_default_license" name="onpress_default_license">
-                            <option value="gpl" <?php selected(get_option('onpress_default_license'), 'gpl'); ?>>GPL v2 or later</option>
-                            <option value="mit" <?php selected(get_option('onpress_default_license'), 'mit'); ?>>MIT</option>
-                            <option value="proprietary" <?php selected(get_option('onpress_default_license'), 'proprietary'); ?>>Proprietary</option>
+                            <option value="gpl" <?php selected(get_option('onpress_default_license'), 'gpl'); ?>><?php esc_html_e('GPL v2 or later', 'onpress'); ?></option>
+                            <option value="mit" <?php selected(get_option('onpress_default_license'), 'mit'); ?>><?php esc_html_e('MIT', 'onpress'); ?></option>
+                            <option value="proprietary" <?php selected(get_option('onpress_default_license'), 'proprietary'); ?>><?php esc_html_e('Proprietary', 'onpress'); ?></option>
                         </select>
                     </td>
                 </tr>
             </table>
 
-            <?php submit_button('Save Settings'); ?>
+            <?php submit_button(__('Save Settings', 'onpress')); ?>
         </div>
     </form>
 
+    <!-- Connection Test -->
     <div class="onpress-card">
-        <h2>Connection Test</h2>
-        <button class="button" id="btn-test-figma" onclick="testFigma()">Test Figma Connection</button>
-        <span id="figma-test-result" style="margin-left:12px;"></span>
+        <h2><?php esc_html_e('Connection Test', 'onpress'); ?></h2>
+        <p class="desc"><?php esc_html_e('Test your Figma token to verify it\'s working.', 'onpress'); ?></p>
+        <div class="onpress-flex">
+            <button class="onpress-btn onpress-btn--secondary onpress-btn--sm" id="btn-test-figma" onclick="testFigma()">
+                <?php esc_html_e('Test Figma Connection', 'onpress'); ?>
+            </button>
+            <span id="figma-test-result" style="font-size:13px;"></span>
+        </div>
     </div>
 </div>
-
-<style>
-.onpress-wrap { max-width: 800px; }
-.onpress-header { display:flex; align-items:center; gap:16px; margin-bottom:24px; padding:20px; background:#0A0E17; border-radius:12px; color:#fff; }
-.onpress-header h1 { color:#fff; margin:0; }
-.onpress-header p { color:#888; margin:4px 0 0; }
-.onpress-logo { width:42px; height:42px; background:linear-gradient(135deg,#7ed957,#5cb83a); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; color:#0A0E17; }
-.onpress-card { background:#fff; border:1px solid #ddd; border-radius:12px; padding:24px; margin-bottom:16px; }
-.onpress-card h2 { font-size:16px; margin:0 0 8px; }
-.onpress-card .desc { color:#888; font-size:13px; }
-</style>
 
 <script>
 function testFigma() {
     const result = document.getElementById('figma-test-result');
-    result.textContent = 'Testing...';
-    result.style.color = '#888';
+    result.textContent = '<?php echo esc_js(__('Testing...', 'onpress')); ?>';
+    result.style.color = 'var(--op-text-secondary)';
 
     fetch(onpress.rest_url + 'extract', {
         method: 'POST',
@@ -82,22 +157,22 @@ function testFigma() {
     .then(r => r.json())
     .then(data => {
         if (data.code === 'no_token') {
-            result.textContent = 'No token configured. Save your token first.';
-            result.style.color = '#dc3545';
+            result.textContent = '<?php echo esc_js(__('No token configured. Save your token first.', 'onpress')); ?>';
+            result.style.color = 'var(--op-red)';
         } else if (data.code === 'auth_failed') {
-            result.textContent = 'Token invalid. Check your Figma Personal Access Token.';
-            result.style.color = '#dc3545';
+            result.textContent = '<?php echo esc_js(__('Token invalid. Check your Figma Personal Access Token.', 'onpress')); ?>';
+            result.style.color = 'var(--op-red)';
         } else if (data.code === 'not_found') {
-            result.textContent = 'Connected! Token is valid. (Test file not found — expected)';
-            result.style.color = '#28a745';
+            result.textContent = '<?php echo esc_js(__('Connected! Token is valid.', 'onpress')); ?>';
+            result.style.color = 'var(--op-green)';
         } else {
-            result.textContent = 'Connected!';
-            result.style.color = '#28a745';
+            result.textContent = '<?php echo esc_js(__('Connected!', 'onpress')); ?>';
+            result.style.color = 'var(--op-green)';
         }
     })
     .catch(() => {
-        result.textContent = 'Connection error.';
-        result.style.color = '#dc3545';
+        result.textContent = '<?php echo esc_js(__('Connection error.', 'onpress')); ?>';
+        result.style.color = 'var(--op-red)';
     });
 }
 </script>

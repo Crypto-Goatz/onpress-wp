@@ -1,0 +1,1146 @@
+/**
+ * OnPress 2.0 — Dark Theme
+ * Matches the 0nmcp.com console aesthetic.
+ * All styles scoped to .onpress-wrap to avoid WP admin bleed.
+ */
+
+/* ──────────────────────────────────────────
+   CSS Variables
+   ────────────────────────────────────────── */
+:root {
+    --op-bg: #0B0F19;
+    --op-bg-surface: #111827;
+    --op-bg-card: rgba(255, 255, 255, 0.03);
+    --op-bg-card-hover: rgba(255, 255, 255, 0.06);
+    --op-border: #1E293B;
+    --op-border-hi: #2D3748;
+    --op-text: #e8eaed;
+    --op-text-secondary: #7A8290;
+    --op-text-muted: #4B5563;
+    --op-green: #6EE05A;
+    --op-green-dim: #4CAF3D;
+    --op-green-glow: rgba(110, 224, 90, 0.15);
+    --op-blue: #60A5FA;
+    --op-blue-dim: rgba(96, 165, 250, 0.15);
+    --op-red: #F87171;
+    --op-red-dim: rgba(248, 113, 113, 0.15);
+    --op-purple: #A78BFA;
+    --op-purple-dim: rgba(167, 139, 250, 0.15);
+    --op-yellow: #FBBF24;
+    --op-radius: 12px;
+    --op-radius-sm: 8px;
+    --op-radius-xs: 6px;
+    --op-transition: 0.2s ease;
+    --op-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --op-font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* ──────────────────────────────────────────
+   Full-page dark override
+   ────────────────────────────────────────── */
+.onpress-wrap {
+    margin: -20px -20px -20px -2px;
+    padding: 32px 40px 60px;
+    min-height: 100vh;
+    background: var(--op-bg);
+    color: var(--op-text);
+    font-family: var(--op-font);
+    box-sizing: border-box;
+}
+
+.onpress-wrap *,
+.onpress-wrap *::before,
+.onpress-wrap *::after {
+    box-sizing: border-box;
+}
+
+.onpress-wrap a { color: var(--op-blue); text-decoration: none; }
+.onpress-wrap a:hover { text-decoration: underline; }
+
+/* ──────────────────────────────────────────
+   Header
+   ────────────────────────────────────────── */
+.onpress-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 0;
+    background: none;
+    color: var(--op-text);
+}
+
+.onpress-header h1 {
+    color: var(--op-text);
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.onpress-header p {
+    color: var(--op-text-secondary);
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+.onpress-logo {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--op-green), var(--op-green-dim));
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    color: #0A0E17;
+    flex-shrink: 0;
+}
+
+.onpress-header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ──────────────────────────────────────────
+   Connection Badge
+   ────────────────────────────────────────── */
+.onpress-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.onpress-badge--connected {
+    background: var(--op-green-glow);
+    color: var(--op-green);
+    border: 1px solid rgba(110, 224, 90, 0.25);
+}
+
+.onpress-badge--disconnected {
+    background: var(--op-red-dim);
+    color: var(--op-red);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.onpress-badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.onpress-badge--connected .onpress-badge__dot {
+    box-shadow: 0 0 6px var(--op-green);
+    animation: op-pulse 2s ease-in-out infinite;
+}
+
+@keyframes op-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ──────────────────────────────────────────
+   Cards
+   ────────────────────────────────────────── */
+.onpress-card {
+    background: var(--op-bg-card);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color var(--op-transition);
+}
+
+.onpress-card:hover {
+    border-color: var(--op-border-hi);
+}
+
+.onpress-card h2 {
+    color: var(--op-text);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.onpress-card h3 {
+    color: var(--op-text);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.onpress-card .desc {
+    color: var(--op-text-secondary);
+    font-size: 13px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.onpress-card--highlight {
+    border-color: rgba(110, 224, 90, 0.2);
+    background: rgba(110, 224, 90, 0.03);
+}
+
+/* ──────────────────────────────────────────
+   Grid Layout
+   ────────────────────────────────────────── */
+.onpress-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.onpress-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.onpress-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.onpress-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 960px) {
+    .onpress-grid--3,
+    .onpress-grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .onpress-wrap { padding: 20px 16px 40px; margin: -20px -10px; }
+    .onpress-grid--2,
+    .onpress-grid--3,
+    .onpress-grid--4 { grid-template-columns: 1fr; }
+}
+
+/* ──────────────────────────────────────────
+   Stats
+   ────────────────────────────────────────── */
+.onpress-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.onpress-stat {
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--op-bg-surface);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-sm);
+    transition: border-color var(--op-transition);
+}
+
+.onpress-stat:hover {
+    border-color: var(--op-border-hi);
+}
+
+.onpress-stat__value {
+    display: block;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--op-green);
+    line-height: 1;
+}
+
+.onpress-stat__label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--op-text-secondary);
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .onpress-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ──────────────────────────────────────────
+   Inputs
+   ────────────────────────────────────────── */
+.onpress-input-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.onpress-input-group {
+    flex: 1;
+}
+
+.onpress-input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--op-text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.onpress-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--op-text);
+    background: var(--op-bg-surface);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-sm);
+    outline: none;
+    transition: border-color var(--op-transition), box-shadow var(--op-transition);
+    font-family: var(--op-font);
+}
+
+.onpress-input:focus {
+    border-color: var(--op-green);
+    box-shadow: 0 0 0 3px var(--op-green-glow);
+}
+
+.onpress-input::placeholder {
+    color: var(--op-text-muted);
+}
+
+.onpress-input--mono {
+    font-family: var(--op-font-mono);
+    font-size: 13px;
+}
+
+select.onpress-input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='%237A8290'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+}
+
+/* ──────────────────────────────────────────
+   Buttons
+   ────────────────────────────────────────── */
+.onpress-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--op-font);
+    border: none;
+    border-radius: var(--op-radius-sm);
+    cursor: pointer;
+    transition: all var(--op-transition);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.onpress-btn:hover { text-decoration: none; }
+
+.onpress-btn--primary {
+    background: var(--op-green);
+    color: #0A0E17;
+}
+
+.onpress-btn--primary:hover {
+    background: #7DF06A;
+    box-shadow: 0 0 20px var(--op-green-glow);
+    transform: translateY(-1px);
+}
+
+.onpress-btn--secondary {
+    background: var(--op-bg-surface);
+    color: var(--op-text);
+    border: 1px solid var(--op-border);
+}
+
+.onpress-btn--secondary:hover {
+    border-color: var(--op-border-hi);
+    background: var(--op-bg-card-hover);
+}
+
+.onpress-btn--danger {
+    background: var(--op-red-dim);
+    color: var(--op-red);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.onpress-btn--danger:hover {
+    background: rgba(248, 113, 113, 0.2);
+}
+
+.onpress-btn--ghost {
+    background: none;
+    color: var(--op-text-secondary);
+    padding: 8px 16px;
+}
+
+.onpress-btn--ghost:hover {
+    color: var(--op-text);
+    background: var(--op-bg-card);
+}
+
+.onpress-btn--hero {
+    padding: 16px 40px;
+    font-size: 16px;
+    border-radius: var(--op-radius);
+}
+
+.onpress-btn--sm {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.onpress-btn:disabled,
+.onpress-btn[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ──────────────────────────────────────────
+   Tabs
+   ────────────────────────────────────────── */
+.onpress-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--op-bg-surface);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-sm);
+    margin-bottom: 24px;
+}
+
+.onpress-tab {
+    flex: 1;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--op-text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: var(--op-radius-xs);
+    cursor: pointer;
+    transition: all var(--op-transition);
+    font-family: var(--op-font);
+}
+
+.onpress-tab:hover {
+    color: var(--op-text);
+    background: var(--op-bg-card);
+}
+
+.onpress-tab--active {
+    color: #0A0E17;
+    background: var(--op-green);
+    font-weight: 700;
+}
+
+.onpress-tab--active:hover {
+    color: #0A0E17;
+    background: var(--op-green);
+}
+
+/* ──────────────────────────────────────────
+   Divider
+   ────────────────────────────────────────── */
+.onpress-divider {
+    text-align: center;
+    color: var(--op-text-muted);
+    margin: 24px 0;
+    position: relative;
+}
+
+.onpress-divider::before,
+.onpress-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 24px);
+    height: 1px;
+    background: var(--op-border);
+}
+
+.onpress-divider::before { left: 0; }
+.onpress-divider::after { right: 0; }
+
+.onpress-divider span {
+    background: var(--op-bg);
+    padding: 0 14px;
+    position: relative;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+/* ──────────────────────────────────────────
+   Swatches & Preview
+   ────────────────────────────────────────── */
+.onpress-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.onpress-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--op-radius-xs);
+    border: 1px solid var(--op-border);
+    cursor: default;
+    transition: transform var(--op-transition), box-shadow var(--op-transition);
+}
+
+.onpress-swatch:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.onpress-font-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--op-bg-surface);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-xs);
+    font-size: 12px;
+    color: var(--op-text-secondary);
+}
+
+/* ──────────────────────────────────────────
+   Progress Bar
+   ────────────────────────────────────────── */
+.onpress-progress {
+    margin: 20px 0;
+    display: none;
+}
+
+.onpress-progress.active {
+    display: block;
+}
+
+.onpress-progress__bar {
+    height: 6px;
+    background: var(--op-bg-surface);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.onpress-progress__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--op-green), #7DF06A);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    width: 0%;
+    position: relative;
+}
+
+.onpress-progress__fill--indeterminate {
+    width: 30%;
+    animation: op-indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes op-indeterminate {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+}
+
+.onpress-progress__label {
+    text-align: center;
+    color: var(--op-text-secondary);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* ──────────────────────────────────────────
+   Toast Notifications
+   ────────────────────────────────────────── */
+.onpress-toast-container {
+    position: fixed;
+    top: 48px;
+    right: 24px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.onpress-toast {
+    padding: 14px 20px;
+    border-radius: var(--op-radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--op-text);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    pointer-events: auto;
+    animation: op-toast-in 0.3s ease forwards;
+    max-width: 360px;
+}
+
+.onpress-toast--success {
+    background: rgba(110, 224, 90, 0.12);
+    border: 1px solid rgba(110, 224, 90, 0.25);
+    color: var(--op-green);
+}
+
+.onpress-toast--error {
+    background: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    color: var(--op-red);
+}
+
+.onpress-toast--info {
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    color: var(--op-blue);
+}
+
+.onpress-toast--exit {
+    animation: op-toast-out 0.3s ease forwards;
+}
+
+@keyframes op-toast-in {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes op-toast-out {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+/* ──────────────────────────────────────────
+   Tables
+   ────────────────────────────────────────── */
+.onpress-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.onpress-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--op-text-muted);
+    border-bottom: 1px solid var(--op-border);
+    font-weight: 700;
+}
+
+.onpress-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--op-text);
+    border-bottom: 1px solid var(--op-border);
+    vertical-align: middle;
+}
+
+.onpress-table tr:last-child td {
+    border-bottom: none;
+}
+
+.onpress-table tr:hover td {
+    background: var(--op-bg-card-hover);
+}
+
+/* ──────────────────────────────────────────
+   Tags / Badges
+   ────────────────────────────────────────── */
+.onpress-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.onpress-tag--theme {
+    background: var(--op-green-glow);
+    color: var(--op-green);
+}
+
+.onpress-tag--plugin {
+    background: var(--op-purple-dim);
+    color: var(--op-purple);
+}
+
+.onpress-tag--ready {
+    background: var(--op-green-glow);
+    color: var(--op-green);
+}
+
+.onpress-tag--pending {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--op-yellow);
+}
+
+/* ──────────────────────────────────────────
+   Code
+   ────────────────────────────────────────── */
+.onpress-code {
+    font-family: var(--op-font-mono);
+    font-size: 12px;
+    padding: 2px 8px;
+    background: var(--op-bg-surface);
+    border: 1px solid var(--op-border);
+    border-radius: 4px;
+    color: var(--op-text-secondary);
+}
+
+/* ──────────────────────────────────────────
+   Actions Row
+   ────────────────────────────────────────── */
+.onpress-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+/* ──────────────────────────────────────────
+   Success / Result Card
+   ────────────────────────────────────────── */
+.onpress-card--success {
+    text-align: center;
+    border-color: rgba(110, 224, 90, 0.3);
+    background: rgba(110, 224, 90, 0.03);
+}
+
+.onpress-card--success h2 {
+    color: var(--op-green);
+}
+
+/* ──────────────────────────────────────────
+   Connect Card
+   ────────────────────────────────────────── */
+.onpress-connect-card {
+    text-align: center;
+    padding: 48px 32px;
+}
+
+.onpress-connect-card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.onpress-connect-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 24px auto;
+    max-width: 400px;
+    text-align: left;
+}
+
+.onpress-connect-benefits li {
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+    color: var(--op-text-secondary);
+    font-size: 14px;
+}
+
+.onpress-connect-benefits li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--op-green);
+}
+
+/* ──────────────────────────────────────────
+   User Info (connected state)
+   ────────────────────────────────────────── */
+.onpress-user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.onpress-user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--op-green-glow);
+    border: 2px solid var(--op-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--op-green);
+}
+
+.onpress-user-details {
+    flex: 1;
+}
+
+.onpress-user-details strong {
+    display: block;
+    color: var(--op-text);
+    font-size: 15px;
+}
+
+.onpress-user-details span {
+    color: var(--op-text-secondary);
+    font-size: 13px;
+}
+
+/* ──────────────────────────────────────────
+   Empty State
+   ────────────────────────────────────────── */
+.onpress-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--op-text-secondary);
+}
+
+.onpress-empty p {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.onpress-empty small {
+    font-size: 13px;
+    color: var(--op-text-muted);
+}
+
+/* ──────────────────────────────────────────
+   Form Table (WP settings compat)
+   ────────────────────────────────────────── */
+.onpress-wrap .form-table {
+    margin: 0;
+}
+
+.onpress-wrap .form-table th {
+    color: var(--op-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 16px 12px 16px 0;
+    vertical-align: middle;
+}
+
+.onpress-wrap .form-table td {
+    padding: 16px 0;
+}
+
+.onpress-wrap .form-table td p.description {
+    color: var(--op-text-muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.onpress-wrap .form-table input[type="text"],
+.onpress-wrap .form-table input[type="password"],
+.onpress-wrap .form-table select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--op-text);
+    background: var(--op-bg-surface);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-sm);
+    outline: none;
+    transition: border-color var(--op-transition);
+}
+
+.onpress-wrap .form-table input:focus,
+.onpress-wrap .form-table select:focus {
+    border-color: var(--op-green);
+    box-shadow: 0 0 0 3px var(--op-green-glow);
+}
+
+.onpress-wrap .form-table select {
+    cursor: pointer;
+}
+
+/* Override WP submit button */
+.onpress-wrap .button-primary,
+.onpress-wrap input[type="submit"].button-primary {
+    background: var(--op-green) !important;
+    color: #0A0E17 !important;
+    border: none !important;
+    border-radius: var(--op-radius-sm) !important;
+    padding: 10px 24px !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    cursor: pointer;
+    transition: all var(--op-transition);
+}
+
+.onpress-wrap .button-primary:hover,
+.onpress-wrap input[type="submit"].button-primary:hover {
+    background: #7DF06A !important;
+    box-shadow: 0 0 20px var(--op-green-glow) !important;
+}
+
+.onpress-wrap .button {
+    background: var(--op-bg-surface) !important;
+    color: var(--op-text) !important;
+    border: 1px solid var(--op-border) !important;
+    border-radius: var(--op-radius-sm) !important;
+    padding: 8px 18px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transition: all var(--op-transition);
+}
+
+.onpress-wrap .button:hover {
+    border-color: var(--op-border-hi) !important;
+    background: var(--op-bg-card-hover) !important;
+}
+
+/* ──────────────────────────────────────────
+   Section Separators
+   ────────────────────────────────────────── */
+.onpress-section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--op-text-muted);
+    font-weight: 700;
+    margin: 32px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--op-border);
+}
+
+/* ──────────────────────────────────────────
+   File Upload
+   ────────────────────────────────────────── */
+.onpress-file-upload {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.onpress-file-upload input[type="file"] {
+    color: var(--op-text-secondary);
+    font-size: 13px;
+}
+
+.onpress-file-upload input[type="file"]::file-selector-button {
+    background: var(--op-bg-surface);
+    color: var(--op-text);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-xs);
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--op-transition);
+    margin-right: 12px;
+}
+
+.onpress-file-upload input[type="file"]::file-selector-button:hover {
+    border-color: var(--op-border-hi);
+    background: var(--op-bg-card-hover);
+}
+
+/* ──────────────────────────────────────────
+   Mode Toggle
+   ────────────────────────────────────────── */
+.onpress-mode-section {
+    padding: 20px;
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-sm);
+    margin-top: 16px;
+}
+
+.onpress-mode-section.active {
+    border-color: var(--op-border-hi);
+    background: var(--op-bg-card);
+}
+
+.onpress-mode-section.inactive {
+    opacity: 0.5;
+}
+
+/* ──────────────────────────────────────────
+   Utility
+   ────────────────────────────────────────── */
+.onpress-mt-0 { margin-top: 0; }
+.onpress-mt-1 { margin-top: 8px; }
+.onpress-mt-2 { margin-top: 16px; }
+.onpress-mt-3 { margin-top: 24px; }
+.onpress-mb-0 { margin-bottom: 0; }
+.onpress-mb-1 { margin-bottom: 8px; }
+.onpress-mb-2 { margin-bottom: 16px; }
+.onpress-mb-3 { margin-bottom: 24px; }
+.onpress-text-center { text-align: center; }
+.onpress-text-muted { color: var(--op-text-secondary); }
+.onpress-hidden { display: none !important; }
+.onpress-flex { display: flex; align-items: center; gap: 12px; }
+.onpress-flex-between { display: flex; align-items: center; justify-content: space-between; }
+.onpress-ml-1 { margin-left: 8px; }
+
+/* ──────────────────────────────────────────
+   AI Chat Admin
+   ────────────────────────────────────────── */
+
+.onpress-chat-toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.onpress-chat-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.onpress-chat-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--op-border);
+    border-radius: 26px;
+    cursor: pointer;
+    transition: background var(--op-transition);
+}
+
+.onpress-chat-toggle-slider::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform var(--op-transition);
+}
+
+.onpress-chat-toggle input:checked + .onpress-chat-toggle-slider {
+    background: var(--op-green);
+}
+
+.onpress-chat-toggle input:checked + .onpress-chat-toggle-slider::before {
+    transform: translateX(22px);
+}
+
+.onpress-chat-toggle input:disabled + .onpress-chat-toggle-slider {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.onpress-chat-field {
+    margin-top: 12px;
+}
+
+.onpress-chat-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--op-text);
+    margin-bottom: 6px;
+}
+
+.onpress-chat-field p {
+    margin-top: 4px;
+}
+
+.onpress-chat-capability {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-sm);
+    margin-top: 8px;
+    cursor: pointer;
+    transition: border-color var(--op-transition);
+}
+
+.onpress-chat-capability:hover {
+    border-color: var(--op-border-hi, #374151);
+}
+
+.onpress-chat-capability input[type="checkbox"] {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.onpress-chat-capability strong {
+    display: block;
+    font-size: 13px;
+    color: var(--op-text);
+}
+
+.onpress-chat-capability span {
+    display: block;
+    font-size: 12px;
+    color: var(--op-text-secondary);
+    margin-top: 2px;
+}
+
+.onpress-chat-context-display {
+    background: var(--op-bg-surface, #111827);
+    border: 1px solid var(--op-border);
+    border-radius: var(--op-radius-sm);
+    padding: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 8px;
+}
+
+.onpress-chat-context-display pre {
+    font-size: 11px;
+    color: var(--op-text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+}
+
+.onpress-chat-color-preview {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid var(--op-border);
+    flex-shrink: 0;
+}
+
+.onpress-chat-preview-area {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: var(--op-bg-surface, #111827);
+    border-radius: var(--op-radius-sm);
+}
+
+.onpress-chat-preview-bubble {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}

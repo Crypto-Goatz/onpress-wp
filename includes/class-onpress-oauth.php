@@ -10,11 +10,11 @@ defined('ABSPATH') || exit;
 
 class OnPress_OAuth {
 
-    const AUTH_URL    = 'https://0nmcp.com/api/oauth/authorize';
-    const TOKEN_URL   = 'https://0nmcp.com/api/oauth/token';
-    const USERINFO_URL = 'https://0nmcp.com/api/oauth/userinfo';
+    const AUTH_URL    = 'https://www.0nmcp.com/api/oauth/authorize';
+    const TOKEN_URL   = 'https://www.0nmcp.com/api/oauth/token';
+    const USERINFO_URL = 'https://www.0nmcp.com/api/oauth/userinfo';
     const CLIENT_ID     = 'ONPRESS_WP';
-    const CLIENT_SECRET = '44f187bd2de90f9a6059f96f6c85b8a99582866208f8de776b2aae68b98a767c';
+    const CLIENT_SECRET = '2e566c7b9520cb39bb6d94188282d9350174e9c4801372f7a864eef3fd762018';
     const SCOPES        = 'vault:read runs:spend';
     const CIPHER        = 'aes-256-cbc';
 
@@ -22,8 +22,13 @@ class OnPress_OAuth {
      * Build the OAuth consent URL with CSRF state.
      */
     public static function get_authorize_url() {
-        $state = wp_generate_password(32, false);
-        set_transient('onpress_oauth_state', $state, 600); // 10 min expiry
+        // Self-validating state: HMAC-signed timestamp — no server-side storage needed.
+        // WP Engine's aggressive caching makes server-side state storage unreliable.
+        // Instead, the state IS the proof: HMAC(timestamp, secret_key)
+        $timestamp = time();
+        $secret    = wp_salt('auth') . 'onpress_oauth';
+        $signature = hash_hmac('sha256', $timestamp . '|' . self::CLIENT_ID, $secret);
+        $state     = $timestamp . '.' . substr($signature, 0, 32);
 
         $redirect_uri = self::get_redirect_uri();
 
@@ -46,13 +51,32 @@ class OnPress_OAuth {
      * @return true|WP_Error
      */
     public static function handle_callback($code, $state) {
-        // Verify CSRF state
-        $stored_state = get_transient('onpress_oauth_state');
-        delete_transient('onpress_oauth_state');
-
-        if (empty($stored_state) || !hash_equals($stored_state, $state)) {
-            return new WP_Error('invalid_state', __('OAuth state mismatch. Please try connecting again.', 'onpress'));
+        // Self-validating state — no server-side storage.
+        // State format: "timestamp.signature" — we re-derive the signature and compare.
+        if (empty($state) || strpos($state, '.') === false) {
+            return new WP_Error('invalid_state', __('Invalid state format. Please try connecting again.', 'onpress'));
         }
+
+        list($timestamp, $received_sig) = explode('.', $state, 2);
+        $timestamp = (int) $timestamp;
+
+        // Verify the signature matches (proves we generated this state)
+        $secret       = wp_salt('auth') . 'onpress_oauth';
+        $expected_sig = substr(hash_hmac('sha256', $timestamp . '|' . self::CLIENT_ID, $secret), 0, 32);
+
+        if (!hash_equals($expected_sig, $received_sig)) {
+            error_log('[OnPress OAuth] Signature mismatch — tampering detected');
+            return new WP_Error('invalid_state', __('OAuth state verification failed. Please try again.', 'onpress'));
+        }
+
+        // Verify not expired (10 minute window)
+        $age = time() - $timestamp;
+        if ($age > 600 || $age < -30) {
+            error_log('[OnPress OAuth] State expired — age: ' . $age . 's');
+            return new WP_Error('state_expired', __('Connection timed out. Please try again.', 'onpress'));
+        }
+
+        error_log('[OnPress OAuth] State verified OK — age: ' . $age . 's');
 
         // Exchange code for token
         $response = wp_remote_post(self::TOKEN_URL, [

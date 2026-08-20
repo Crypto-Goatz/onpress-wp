@@ -349,8 +349,9 @@ class OnPress_Chat {
                 'Content-Type'   => 'application/json',
             ],
             'body' => wp_json_encode([
-                'model'      => 'llama-3.3-70b-versatile',
-                'max_tokens' => 1024,
+                'model'            => 'openai/gpt-oss-120b',
+                'reasoning_effort' => 'low',
+                'max_tokens'       => 1024,
                 'messages'   => array_merge(
                     [['role' => 'system', 'content' => $system]],
                     $messages

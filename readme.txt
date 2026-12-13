@@ -53,6 +53,7 @@ OnPress bridges the gap between Figma and WordPress. Paste a Figma URL, and OnPr
 5. Paste a Figma URL and generate!
 
 **Cloud Mode Setup:**
+0. Add the OnPress client secret to wp-config.php: `define('ONPRESS_CLIENT_SECRET', '...');` (issued with your 0nmcp.com OAuth client; it is not part of the plugin)
 1. Go to OnPress → Connection
 2. Click "Connect to 0nMCP"
 3. Authorize on 0nmcp.com

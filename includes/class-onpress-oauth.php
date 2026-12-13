@@ -14,9 +14,17 @@ class OnPress_OAuth {
     const TOKEN_URL   = 'https://www.0nmcp.com/api/oauth/token';
     const USERINFO_URL = 'https://www.0nmcp.com/api/oauth/userinfo';
     const CLIENT_ID     = 'ONPRESS_WP';
-    const CLIENT_SECRET = '2e566c7b9520cb39bb6d94188282d9350174e9c4801372f7a864eef3fd762018';
     const SCOPES        = 'vault:read runs:spend';
     const CIPHER        = 'aes-256-cbc';
+
+    /**
+     * Client secret for ONPRESS_WP. Set it in wp-config.php:
+     *   define('ONPRESS_CLIENT_SECRET', '...');
+     * It is never shipped in the plugin source.
+     */
+    private static function client_secret() {
+        return defined('ONPRESS_CLIENT_SECRET') ? (string) ONPRESS_CLIENT_SECRET : '';
+    }
 
     /**
      * Build the OAuth consent URL with CSRF state.
@@ -78,6 +86,10 @@ class OnPress_OAuth {
 
         error_log('[OnPress OAuth] State verified OK — age: ' . $age . 's');
 
+        if (self::client_secret() === '') {
+            return new WP_Error('not_configured', __('OnPress is missing ONPRESS_CLIENT_SECRET in wp-config.php.', 'onpress'));
+        }
+
         // Exchange code for token
         $response = wp_remote_post(self::TOKEN_URL, [
             'timeout' => 30,
@@ -85,7 +97,7 @@ class OnPress_OAuth {
                 'grant_type'    => 'authorization_code',
                 'code'          => $code,
                 'client_id'     => self::CLIENT_ID,
-                'client_secret' => self::CLIENT_SECRET,
+                'client_secret' => self::client_secret(),
                 'redirect_uri'  => self::get_redirect_uri(),
             ],
         ]);
@@ -177,13 +189,17 @@ class OnPress_OAuth {
      * @return string|false New access token or false
      */
     private static function refresh_token($refresh_token) {
+        if (self::client_secret() === '') {
+            error_log('[OnPress OAuth] ONPRESS_CLIENT_SECRET is not defined in wp-config.php');
+            return false;
+        }
         $response = wp_remote_post(self::TOKEN_URL, [
             'timeout' => 30,
             'body'    => [
                 'grant_type'    => 'refresh_token',
                 'refresh_token' => $refresh_token,
                 'client_id'     => self::CLIENT_ID,
-                'client_secret' => self::CLIENT_SECRET,
+                'client_secret' => self::client_secret(),
             ],
         ]);
 
